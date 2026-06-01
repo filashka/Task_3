@@ -16,17 +16,24 @@ class TestOrderFeed:
         feed_page.open_first_order_details()
         assert feed_page.is_visible(feed_page_locators_modal())
 
-    @allure.title("Заказ пользователя из истории отображается в общей ленте заказов")
-    def test_user_order_from_history_is_visible_in_feed(self, authorized_driver, created_order):
+    @allure.title("Заказ пользователя из истории отображается в истории заказов")
+    def test_user_order_from_history_is_visible_in_profile_history(self, authorized_driver, created_order):
         order_number = created_order["order"]["number"]
         main_page = MainPage(authorized_driver)
         profile_page = ProfilePage(authorized_driver)
-        feed_page = OrderFeedPage(authorized_driver)
         main_page.open_main()
         main_page.click_personal_account()
         profile_page.wait_profile_loaded()
         profile_page.open_order_history()
         assert profile_page.order_is_in_history(order_number)
+
+    @allure.title("Заказ пользователя из истории отображается в общей ленте заказов")
+    def test_user_order_from_history_is_visible_in_feed(self, authorized_driver, created_order):
+        order_number = created_order["order"]["number"]
+        main_page = MainPage(authorized_driver)
+        feed_page = OrderFeedPage(authorized_driver)
+        main_page.open_main()
+        main_page.click_personal_account()
         feed_page.open_feed()
         assert feed_page.order_is_visible(order_number)
 

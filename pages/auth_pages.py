@@ -40,8 +40,8 @@ class ResetPasswordPage(BasePage):
 
     def is_password_field_active(self):
         password_input = self.find_visible(AuthLocators.NEW_PASSWORD_INPUT)
-        active_element = self.driver.switch_to.active_element
+        active_element = self.active_element()
         return active_element == password_input
 
     def current_path_is_reset_password(self):
-        return RESET_PASSWORD_PATH in self.driver.current_url
+        return RESET_PASSWORD_PATH in self.current_url()

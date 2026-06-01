@@ -13,7 +13,7 @@ class TestPasswordRecovery:
         login_page.open_login()
         login_page.click_forgot_password()
         login_page.wait_url_contains(FORGOT_PASSWORD_PATH)
-        assert FORGOT_PASSWORD_PATH in login_page.driver.current_url
+        assert FORGOT_PASSWORD_PATH in login_page.current_url()
 
     @allure.title("Ввод почты и клик по кнопке Восстановить открывают страницу reset-password")
     def test_submit_email_opens_reset_password(self, driver, user):
@@ -21,7 +21,7 @@ class TestPasswordRecovery:
         forgot_page.open_forgot_password()
         forgot_page.submit_email(user["email"])
         forgot_page.wait_url_contains(RESET_PASSWORD_PATH)
-        assert RESET_PASSWORD_PATH in forgot_page.driver.current_url
+        assert RESET_PASSWORD_PATH in forgot_page.current_url()
 
     @allure.title("Клик по иконке показать пароль делает поле пароля активным")
     def test_show_password_icon_activates_password_field(self, driver, user):

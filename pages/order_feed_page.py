@@ -1,5 +1,4 @@
 import allure
-from selenium.webdriver.support.wait import WebDriverWait
 
 from data import FEED_PATH, ORDER_TIMEOUT
 from locators.order_feed_locators import OrderFeedLocators
@@ -35,13 +34,11 @@ class OrderFeedPage(BasePage):
         return self._wait_number_greater_than(OrderFeedLocators.TOTAL_DONE_TODAY, old_value)
 
     def _wait_number_greater_than(self, locator, old_value):
-        wait = WebDriverWait(self.driver, ORDER_TIMEOUT)
-
-        def number_is_greater(driver):
-            value = int(driver.find_element(*locator).text)
+        def number_is_greater(_):
+            value = int(self.find_element(locator).text)
             return value if value > old_value else False
 
-        return wait.until(number_is_greater)
+        return self.wait_until(number_is_greater, ORDER_TIMEOUT)
 
     def order_is_visible(self, number):
         return self.is_visible(OrderFeedLocators.order_number(number), timeout=ORDER_TIMEOUT)

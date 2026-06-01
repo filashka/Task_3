@@ -12,6 +12,24 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
 
+    def find_element(self, locator):
+        return self.driver.find_element(*locator)
+
+    def wait_until(self, condition, timeout=DEFAULT_TIMEOUT):
+        return WebDriverWait(self.driver, timeout).until(condition)
+
+    def current_url(self):
+        return self.driver.current_url
+
+    def current_url_is(self, expected):
+        return self.current_url() == expected
+
+    def current_url_contains(self, expected):
+        return expected in self.current_url()
+
+    def active_element(self):
+        return self.driver.switch_to.active_element
+
     @allure.step("Открыть страницу: {path}")
     def open(self, path=""):
         self.driver.get(f"{BASE_URL}{path}")

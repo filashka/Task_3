@@ -1,6 +1,4 @@
 import allure
-from selenium.webdriver.support import expected_conditions as ec
-from selenium.webdriver.support.wait import WebDriverWait
 
 from data import BUN_NAME, MAIN_INGREDIENT_NAME, ORDER_TIMEOUT
 from locators.header_locators import HeaderLocators
@@ -63,14 +61,12 @@ class MainPage(BasePage):
 
     @allure.step("Получить номер заказа из модального окна")
     def wait_order_number(self):
-        wait = WebDriverWait(self.driver, ORDER_TIMEOUT)
-
-        def actual_order_number(driver):
-            element = driver.find_element(*MainPageLocators.ORDER_NUMBER)
+        def actual_order_number(_):
+            element = self.find_element(MainPageLocators.ORDER_NUMBER)
             text = element.text.strip()
             return text if text.isdigit() and text != "9999" else False
 
-        return int(wait.until(actual_order_number))
+        return int(self.wait_until(actual_order_number, ORDER_TIMEOUT))
 
     def order_modal_is_open(self):
         return self.is_visible(MainPageLocators.MODAL_OPEN)

@@ -15,7 +15,7 @@ class TestConstructor:
         feed_page.open_feed()
         main_page.click_constructor()
         main_page.wait_loaded()
-        assert main_page.driver.current_url == f"{BASE_URL}/"
+        assert main_page.current_url_is(f"{BASE_URL}/")
 
     @allure.title("Переход по клику на Лента заказов")
     def test_order_feed_link_opens_feed_page(self, driver):
@@ -23,7 +23,7 @@ class TestConstructor:
         main_page.open_main()
         main_page.click_order_feed()
         main_page.wait_url_contains(FEED_PATH)
-        assert main_page.driver.current_url.endswith(FEED_PATH)
+        assert main_page.current_url_contains(FEED_PATH)
 
     @allure.title("Клик по ингредиенту открывает всплывающее окно с деталями")
     def test_ingredient_click_opens_details_modal(self, driver):
